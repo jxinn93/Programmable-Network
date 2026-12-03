@@ -1,0 +1,18 @@
+Logged in as netops
+Plan:
+  + CREATE VLAN 30 (guests)
+  + CREATE VLAN 40 (staff)
+  + CREATE VLAN 50 (printers)
+  + CREATE VLAN 60 (mgmt)
+  - DELETE VLAN 99 (old-guest)
+  + CREATE ACL deny tcp 10.64.30.0/24 -> 10.64.20.0/24 port=22 (guests-no-ssh)
+  + CREATE ACL permit tcp 10.64.10.0/24 -> 10.64.20.0/24 port=443 (users-to-servers-https)
+  + CREATE ACL permit tcp 10.64.40.0/24 -> 10.64.60.0/24 port=22 (staff-to-management-ssh)
+  + CREATE ACL permit udp 10.64.30.0/24 -> 10.64.20.0/24 port=53 (guests-to-servers-dns)
+Dry-run complete. No changes sent (3 requests).
+
+=== AUDIT ===
+{
+  "writes": 0,
+  "items": []
+}

@@ -1,0 +1,176 @@
+Logged in as netops
+Plan:
+  + CREATE VLAN 30 (guests)
+  + CREATE VLAN 40 (staff)
+  + CREATE VLAN 50 (printers)
+  + CREATE VLAN 60 (mgmt)
+  - DELETE VLAN 99 (old-guest)
+  + CREATE ACL deny tcp 10.64.30.0/24 -> 10.64.20.0/24 port=22 (guests-no-ssh)
+  + CREATE ACL permit tcp 10.64.10.0/24 -> 10.64.20.0/24 port=443 (users-to-servers-https)
+  + CREATE ACL permit tcp 10.64.40.0/24 -> 10.64.60.0/24 port=22 (staff-to-management-ssh)
+  + CREATE ACL permit udp 10.64.30.0/24 -> 10.64.20.0/24 port=53 (guests-to-servers-dns)
+Applying plan...
+[PUT http://api:8000/api/v1/vlans/40] No response, retrying in 1.38s...
+[PUT http://api:8000/api/v1/vlans/40] No response, retrying in 2.38s...
+[PUT http://api:8000/api/v1/vlans/40] Server unavailable (503). Retrying in 4.35s...
+[PUT http://api:8000/api/v1/vlans/40] Server unavailable (503). Retrying in 4.08s...
+[PUT http://api:8000/api/v1/vlans/40] No response, retrying in 4.28s...
+[POST http://api:8000/api/v1/acl/entries] No response, retrying in 1.31s...
+[POST http://api:8000/api/v1/acl/entries] Server unavailable (503). Retrying in 1.18s...
+[POST http://api:8000/api/v1/acl/entries] No response, retrying in 1.49s...
+Verifying final state...
+SUCCESS: API matches intent.yaml (22 total requests).
+
+=== AUDIT ===
+Logged in as netops
+{
+  "writes": 9,
+  "items": [
+    {
+      "seq": 1,
+      "time": "07:36:01",
+      "method": "PUT",
+      "path": "/api/v1/vlans/30",
+      "status": 201,
+      "change": "created VLAN 30 guests"
+    },
+    {
+      "seq": 2,
+      "time": "07:36:01",
+      "method": "PUT",
+      "path": "/api/v1/vlans/40",
+      "status": 201,
+      "change": "created VLAN 40 staff"
+    },
+    {
+      "seq": 3,
+      "time": "07:36:18",
+      "method": "PUT",
+      "path": "/api/v1/vlans/50",
+      "status": 201,
+      "change": "created VLAN 50 printers"
+    },
+    {
+      "seq": 4,
+      "time": "07:36:18",
+      "method": "PUT",
+      "path": "/api/v1/vlans/60",
+      "status": 201,
+      "change": "created VLAN 60 mgmt"
+    },
+    {
+      "seq": 5,
+      "time": "07:36:18",
+      "method": "DELETE",
+      "path": "/api/v1/vlans/99",
+      "status": 204,
+      "change": "deleted VLAN 99"
+    },
+    {
+      "seq": 6,
+      "time": "07:36:18",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 1: deny 10.64.30.0/24 \u2192 10.64.20.0/24 tcp/22"
+    },
+    {
+      "seq": 7,
+      "time": "07:36:21",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 2: permit 10.64.10.0/24 \u2192 10.64.20.0/24 tcp/443"
+    },
+    {
+      "seq": 8,
+      "time": "07:36:21",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 3: permit 10.64.40.0/24 \u2192 10.64.60.0/24 tcp/22"
+    },
+    {
+      "seq": 9,
+      "time": "07:36:21",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 4: permit 10.64.30.0/24 \u2192 10.64.20.0/24 udp/53"
+    }
+  ]
+}
+
+=== VLANS ===
+Logged in as netops
+[
+  {
+    "id": 1,
+    "name": "default"
+  },
+  {
+    "id": 10,
+    "name": "users"
+  },
+  {
+    "id": 20,
+    "name": "servers"
+  },
+  {
+    "id": 30,
+    "name": "guests"
+  },
+  {
+    "id": 40,
+    "name": "staff"
+  },
+  {
+    "id": 50,
+    "name": "printers"
+  },
+  {
+    "id": 60,
+    "name": "mgmt"
+  }
+]
+
+=== ACL ENTRIES ===
+Logged in as netops
+[
+  {
+    "id": 1,
+    "action": "deny",
+    "src": "10.64.30.0/24",
+    "dst": "10.64.20.0/24",
+    "protocol": "tcp",
+    "port": 22,
+    "description": "guests-no-ssh"
+  },
+  {
+    "id": 2,
+    "action": "permit",
+    "src": "10.64.10.0/24",
+    "dst": "10.64.20.0/24",
+    "protocol": "tcp",
+    "port": 443,
+    "description": "users-to-servers-https"
+  },
+  {
+    "id": 3,
+    "action": "permit",
+    "src": "10.64.40.0/24",
+    "dst": "10.64.60.0/24",
+    "protocol": "tcp",
+    "port": 22,
+    "description": "staff-to-management-ssh"
+  },
+  {
+    "id": 4,
+    "action": "permit",
+    "src": "10.64.30.0/24",
+    "dst": "10.64.20.0/24",
+    "protocol": "udp",
+    "port": 53,
+    "description": "guests-to-servers-dns"
+  }
+]

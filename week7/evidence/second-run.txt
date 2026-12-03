@@ -1,0 +1,85 @@
+Logged in as netops
+[GET http://api:8000/api/v1/vlans] Server unavailable (503). Retrying in 1.19s...
+[GET http://api:8000/api/v1/acl/entries] Server unavailable (503). Retrying in 1.05s...
+Plan: empty (API already matches intent).
+No writes needed (5 requests).
+
+=== AUDIT ===
+Logged in as netops
+{
+  "writes": 9,
+  "items": [
+    {
+      "seq": 1,
+      "time": "07:36:01",
+      "method": "PUT",
+      "path": "/api/v1/vlans/30",
+      "status": 201,
+      "change": "created VLAN 30 guests"
+    },
+    {
+      "seq": 2,
+      "time": "07:36:01",
+      "method": "PUT",
+      "path": "/api/v1/vlans/40",
+      "status": 201,
+      "change": "created VLAN 40 staff"
+    },
+    {
+      "seq": 3,
+      "time": "07:36:18",
+      "method": "PUT",
+      "path": "/api/v1/vlans/50",
+      "status": 201,
+      "change": "created VLAN 50 printers"
+    },
+    {
+      "seq": 4,
+      "time": "07:36:18",
+      "method": "PUT",
+      "path": "/api/v1/vlans/60",
+      "status": 201,
+      "change": "created VLAN 60 mgmt"
+    },
+    {
+      "seq": 5,
+      "time": "07:36:18",
+      "method": "DELETE",
+      "path": "/api/v1/vlans/99",
+      "status": 204,
+      "change": "deleted VLAN 99"
+    },
+    {
+      "seq": 6,
+      "time": "07:36:18",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 1: deny 10.64.30.0/24 \u2192 10.64.20.0/24 tcp/22"
+    },
+    {
+      "seq": 7,
+      "time": "07:36:21",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 2: permit 10.64.10.0/24 \u2192 10.64.20.0/24 tcp/443"
+    },
+    {
+      "seq": 8,
+      "time": "07:36:21",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 3: permit 10.64.40.0/24 \u2192 10.64.60.0/24 tcp/22"
+    },
+    {
+      "seq": 9,
+      "time": "07:36:21",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 4: permit 10.64.30.0/24 \u2192 10.64.20.0/24 udp/53"
+    }
+  ]
+}
