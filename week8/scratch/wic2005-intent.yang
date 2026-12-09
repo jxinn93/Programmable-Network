@@ -1,0 +1,118 @@
+module wic2005-intent {
+    yang-version 1.1;
+    namespace "urn:wic2005:intent";
+    prefix wi;
+
+    import ietf-inet-types {
+        prefix inet;
+    }
+    
+    revision 2026-12-07 {
+    description "Revision 2: add optional log flag on ACL entries.";
+    }
+    
+    revision 2026-12-06 {
+        description "Initial revision of network intent model.";
+    }
+    
+
+    container intent {
+        must "count(acl[action = 'permit']) >= 1" {
+            error-message "At least one permit ACL entry is required.";
+        }
+        must "count(acl[action = 'deny']) >= 1" {
+            error-message "At least one deny ACL entry is required.";
+        }
+        must "count(acl[port]) >= 1" {
+            error-message "At least one ACL entry must have a port.";
+        }
+
+        leaf student-id-last4 {
+            type string {
+                pattern '[0-9]{4}';
+            }
+            mandatory true;
+        }
+
+        list vlans {
+            key "id";
+            min-elements 8;
+
+            leaf id {
+                type uint16 {
+                    range "2..4094";
+                }
+            }
+
+            leaf name {
+                type string {
+                    length "1..32";
+                    pattern '[A-Za-z0-9_-]+';
+                }
+                mandatory true;
+            }
+        }
+
+        list acl {
+            key "description";
+            min-elements 4;
+
+            leaf description {
+                type string {
+                    length "1..64";
+                }
+            }
+
+            leaf action {
+                type enumeration {
+                    enum permit;
+                    enum deny;
+                }
+                mandatory true;
+            }
+
+            leaf src {
+                type inet:ipv4-prefix {
+                    pattern '10\.64\..*';
+                }
+                mandatory true;
+                must "number(substring-after(., '/')) >= 16" {
+                    error-message "Source prefix must be within 10.64.0.0/16.";
+                }
+            }
+
+            leaf dst {
+                type inet:ipv4-prefix {
+                    pattern '10\.64\..*';
+                }
+                mandatory true;
+                must "number(substring-after(., '/')) >= 16" {
+                    error-message "Destination prefix must be within 10.64.0.0/16.";
+                }
+            }
+
+            leaf protocol {
+                type enumeration {
+                    enum tcp;
+                    enum udp;
+                    enum icmp;
+                    enum any;
+                }
+                default "any";
+            }
+
+            leaf port {
+                when "../protocol = 'tcp' or ../protocol = 'udp'";
+                type inet:port-number {
+                    range "1..65535";
+                }
+            }
+            
+            leaf log {
+    		type boolean;
+    		default "false";
+    		description "Whether matching packets are logged.";
+	     }
+        }
+    }
+}

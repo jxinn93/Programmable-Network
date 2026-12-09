@@ -1,0 +1,9 @@
+=== Run 1: bad file with credentials ===
+INVALID: tests/bad-no-deny.yaml
+libyang err : At least one deny ACL entry is required. (/wic2005-intent:intent)
+Exit status: 1
+
+=== Run 2: bad file WITHOUT credentials ===
+INVALID: tests/bad-no-deny.yaml
+libyang err : At least one deny ACL entry is required. (/wic2005-intent:intent)
+Exit status: 1

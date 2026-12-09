@@ -1,0 +1,75 @@
+module example-wifi {
+    yang-version 1.1;
+
+    namespace "urn:example:wifi";
+    prefix wf;
+
+    import example-vlans {
+        prefix vl;
+    }
+    revision 2026-12-06 {
+        description "Add maximum client setting.";
+    }
+    revision 2026-12-05 {
+        description "Initial revision.";
+    }
+
+    container wifi {
+        list network {
+            key "ssid";
+	    must "security = 'open' or passphrase" {
+              error-message "A passphrase is required for secured networks.";
+}
+            leaf ssid {
+                type string {
+                    length "1..32";
+                }
+            }
+
+            leaf vlan {
+                type leafref {
+                    path "/vl:vlans/vl:vlan/vl:id";
+                }
+                mandatory true;
+            }
+
+            leaf security {
+                type enumeration {
+                    enum open;
+                    enum wpa2-personal;
+                    enum wpa3-personal;
+                }
+                default "wpa3-personal";
+            }
+
+            leaf passphrase {
+                type string {
+                    length "12..63";
+                }
+
+            }
+
+            leaf-list bands {
+                min-elements 1;
+                type enumeration {
+                    enum "2.4";
+                    enum "5";
+                    enum "6";
+                }
+            }
+
+            leaf hidden {
+                type boolean;
+                default false;
+            }
+
+            leaf clients {
+                config false;
+                type uint32;
+            }
+            leaf max-clients {
+    		type uint16;
+	    }
+        }
+    }
+}

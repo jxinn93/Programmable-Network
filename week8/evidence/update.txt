@@ -1,0 +1,5 @@
+=== Revision 2 (backward compatible) ===
+COMPATIBLE
+
+=== Scratch (breaking change) ===
+scratch/wic2005-intent.yang:39: error: the min-elements '8' is illegally changed from '6'
